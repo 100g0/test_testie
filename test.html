@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>화면 테스트</title>
+<style>html,body{margin:0;height:100%;background:#fff;font-family:-apple-system,sans-serif;color:#222}#b{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#m{font-size:44px;font-weight:800}#s{margin-top:14px;font-size:16px;color:#888}</style></head>
+<body><div id="b"><div id="m"></div><div id="s"></div></div><script>
+function f(){const vv=window.visualViewport,w=Math.round(Math.min(innerWidth,vv?vv.width:1e9)),h=Math.round(Math.min(innerHeight,vv?vv.height:1e9)),ok=w>h||h/w<1.3;
+document.getElementById('m').textContent=ok?'정상':'가로로 해주세요';document.getElementById('m').style.color=ok?'#2E8B57':'#C44A3E';
+document.getElementById('s').textContent=w+' × '+h+'  ('+(h/w).toFixed(2)+')';}
+f();addEventListener('resize',f);if(window.visualViewport)visualViewport.addEventListener('resize',f);addEventListener('orientationchange',()=>setTimeout(f,300));
+</script></body></html>
